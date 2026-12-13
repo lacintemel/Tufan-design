@@ -27,10 +27,24 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log(formState);
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+      if (response.status !== 202 || !(await response.json()).accepted) {
+        throw new Error("Delivery unconfirmed");
+      }
+      setFormState({ name: "", email: "", phone: "", budget: "", projectType: "", message: "" });
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -173,7 +187,7 @@ export default function Contact() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form action="/api/contact" method="post" onSubmit={handleSubmit} className="space-y-6">
               {/* Name & Email Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="relative">
@@ -339,9 +353,10 @@ export default function Contact() {
                 </label>
               </div>
 
-              {/* Submit Button */}
+              <p role="status">{status === "sent" ? t("contact.sent") : status === "error" ? t("contact.failed") : ""}</p>
               <motion.button
                 type="submit"
+                disabled={status === "sending"}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="btn-primary w-full justify-center mt-8"

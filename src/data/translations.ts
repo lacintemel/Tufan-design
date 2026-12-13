@@ -94,6 +94,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "contact.budget": "Estimated Budget",
     "contact.message": "Tell us about your project",
     "contact.send": "Send Message",
+    "contact.sent": "Your inquiry was accepted for delivery.",
+    "contact.failed": "Delivery could not be confirmed. Please try again.",
     "contact.response": "We typically respond within 24-48 hours",
 
     // Footer
@@ -227,6 +229,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "contact.budget": "Tahmini Bütçe",
     "contact.message": "Projeniz hakkında bilgi verin",
     "contact.send": "Mesaj Gönder",
+    "contact.sent": "Talebiniz gönderim için kabul edildi.",
+    "contact.failed": "Gönderim doğrulanamadı. Lütfen tekrar deneyin.",
     "contact.response": "Genellikle 24-48 saat içinde yanıt veriyoruz",
 
     "footer.navigation": "Navigasyon",
@@ -357,6 +361,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "contact.budget": "Ориентировочный бюджет",
     "contact.message": "Расскажите о вашем проекте",
     "contact.send": "Отправить",
+    "contact.sent": "Заявка принята к отправке.",
+    "contact.failed": "Не удалось подтвердить отправку. Попробуйте ещё раз.",
     "contact.response": "Обычно мы отвечаем в течение 24-48 часов",
 
     "footer.navigation": "Навигация",
